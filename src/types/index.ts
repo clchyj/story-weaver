@@ -130,6 +130,7 @@ export interface AppState {
     isPaused: boolean
     progress: StoryProgress | null
     customTheme: string
+    selectedCategory: StoryCategory
   }
 }
 

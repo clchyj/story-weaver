@@ -25,9 +25,9 @@
         <button
           v-for="cat in STORY_CATEGORIES.filter(c => c.value !== 'custom')"
           :key="cat.value"
-          :class="['category-tab', { active: selectedCategory === cat.value }]"
+          :class="['category-tab', { active: appState.story.selectedCategory === cat.value }]"
           :style="{ '--cat-color': cat.color }"
-          @click="selectedCategory = cat.value"
+          @click="appState.story.selectedCategory = cat.value"
         >
           <span class="cat-icon">{{ cat.icon }}</span>
           {{ cat.label }}
@@ -122,7 +122,6 @@ const emit = defineEmits(['openConfig'])
 const appState = inject<AppState>('appState')!
 
 const currentMode = ref<'classic' | 'improvise'>('classic')
-const selectedCategory = ref<StoryCategory>('fairy')
 const customTheme = ref('')
 
 const themeSuggestions = [
@@ -136,7 +135,7 @@ const themeSuggestions = [
 const allStories = computed(() => storyService.getAllStories())
 
 const filteredStories = computed(() => {
-  return allStories.value.filter(s => s.category === selectedCategory.value)
+  return allStories.value.filter(s => s.category === appState.story.selectedCategory)
 })
 
 const inProgressStories = computed(() => storyService.getInProgressStories())

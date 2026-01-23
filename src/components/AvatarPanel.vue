@@ -1,5 +1,5 @@
 <template>
-  <div class="avatar-panel">
+  <div class="avatar-panel" :style="{ backgroundImage: `url(${bgImage})` }">
     <!-- SDK渲染容器 - 始终存在 -->
     <div :id="containerId" class="avatar-container" />
 
@@ -57,6 +57,22 @@ const currentChapterTitle = computed(() => {
   return ''
 })
 
+const bgImage = computed(() => {
+  const category = appState.story.selectedCategory
+  switch (category) {
+    case 'fairy':
+      return '/image/th.jpg'
+    case 'adventure':
+      return '/image/mx.jpg'
+    case 'mystery':
+      return '/image/xy.jpg'
+    case 'chinese':
+      return '/image/zg.jpg'
+    default:
+      return '/image/th.jpg'
+  }
+})
+
 onMounted(async () => {
   console.log('[AvatarPanel] mounted, containerId:', containerId)
 
@@ -79,8 +95,12 @@ onMounted(async () => {
   width: 100%;
   height: 100%;
   position: relative;
-  background: #f5f5f5;
+  background-color: #f5f5f5;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   overflow: hidden;
+  transition: background-image 0.5s ease;
 }
 
 .avatar-container {

@@ -72,7 +72,8 @@ export const appState = reactive<AppState>({
     isPlaying: false,
     isPaused: false,
     progress: null,
-    customTheme: ''
+    customTheme: '',
+    selectedCategory: 'fairy'
   }
 })
 
